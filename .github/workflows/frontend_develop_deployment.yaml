@@ -60,11 +60,12 @@ jobs:
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_FRONTEND_APPS_BLD_ALRT_DEV }}
 
-      - name: Checkout PR HEAD Branch
+      # Build the develop branch itself (the PR's base), not the merged PR's head,
+      # so the develop site shows everyone's merged work, like the backend.
+      - name: Checkout develop branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.ref }}
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.base.ref }}
           persist-credentials: false
 
       - name: Reconfigure git to use HTTP authentication
