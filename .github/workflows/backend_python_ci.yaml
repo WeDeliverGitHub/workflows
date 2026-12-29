@@ -51,6 +51,7 @@ jobs:
 
       # Run flake8
       - name: Flake8 Lint
-        if: ${{ steps.filter.outputs.py_modified == 'true' }}
+        # also when Black failed: formatting must not hide real mistakes
+        if: ${{ !cancelled() && steps.filter.outputs.py_modified == 'true' }}
         run: |
           flake8 ${{ steps.filter.outputs.py_modified_files }}
